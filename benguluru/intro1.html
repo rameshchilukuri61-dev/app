@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stay at home</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  body{background:#fff;color:#000;display:flex;flex-direction:column;min-height:100vh;padding:24px}
+  .back-btn{align-self:flex-start;background:#000;color:#fff;border:none;width:40px;height:40px;border-radius:100%;font-size:18px;cursor:pointer;margin-bottom:16px}
+  
+  .img-box img{width:100%;height:100%;object-fit:cover;}
+  h2{text-align:center;font-size:24px;font-weight:700;margin-bottom:8px}
+  p{text-align:center;color:#555;font-size:14px;margin-bottom:32px;padding:0 20px}
+  .dots{display:flex;justify-content:center;gap:6px;margin-bottom:32px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#ccc;border:1px solid #000;transition:0.3s}
+  .dot.active{width:24px;background:#000;border-radius:8px}
+  .btn-wrap{display:flex;justify-content:space-between;gap:12px}
+  button{flex:1;padding:14px;border:2px solid #000;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer}
+  .prev{background:#fff;color:#000}
+  .next{background:#000;color:#fff}
+  button:active{transform:scale(0.97)}
+</style>
+</head>
+<body>
+  <button class="back-btn" onclick="prevPage()">←</button>
+  
+  <div class="img-box">
+    <img src="man.png" alt="Food at home">
+  </div>
+  
+  <h2>Stay at home!</h2>
+  <p>Enjoy your favourite food delivered to your door. Hot, fresh, and right on time.</p>
+
+  <div class="dots">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot active"></div>
+  </div>
+
+  <div class="btn-wrap">
+    <button class="prev" onclick="prevPage()">Previous</button>
+    <button class="next" onclick="nextPage()">Get Started</button>
+  </div>
+
+<script>
+  function prevPage(){
+    window.location.href = 'intro.html';
+  }
+  function nextPage(){
+    window.location.href = 'index.html';
+  }
+</script>
+</body>
+</html>

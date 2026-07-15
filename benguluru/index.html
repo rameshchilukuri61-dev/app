@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nisarga Upahar</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  body{
+    margin:0;
+    padding:0 16px 90px;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    background:#fff;
+}
+
+/* Black Premium Header */
+
+.top-header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    background:#111;
+    color:#fff;
+    padding:20px 18px 35px;
+    margin:0 -16px 20px;
+    border-radius:0 0 28px 28px;
+    box-shadow:0 8px 20px rgba(0,0,0,.18);
+}
+
+.header-content{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo-img{
+    width:55px;
+    height:55px;
+    border-radius:16px;
+    object-fit:cover;
+    border:2px solid rgba(255,255,255,.2);
+}
+
+.header-text{
+    flex:1;
+    margin-left:14px;
+}
+
+.header-text h2{
+    font-size:24px;
+    font-weight:800;
+    margin:0;
+    color:#fff;
+}
+
+.header-text p{
+    font-size:13px;
+    color:#d6d6d6;
+    margin-top:4px;
+}
+
+.lang-btn{
+    background:#fff;
+    color:#111;
+    border:none;
+    padding:10px 16px;
+    border-radius:25px;
+    font-weight:700;
+    cursor:pointer;
+}
+  /* App Name */
+  .app-name{font-size:24px;font-weight:800;margin:20px 0 16px;letter-spacing:0.5px;text-align:center}
+  
+  .banner{
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+
+}
+
+.banner img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+position:relative;
+top:2px;
+}
+
+.banner::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to right,
+        rgba(0,0,0,.75),
+        rgba(0,0,0,.2),
+        transparent);
+}
+
+.banner-content{
+    position:absolute;
+    top:50%;
+    left:20px;
+    transform:translateY(-50%);
+    color:#fff;
+    z-index:2;
+}
+
+.banner-content h1{
+    font-size:32px;
+    margin:0;
+    font-weight:800;
+}
+
+.banner-content p{
+    margin:8px 0 14px;
+}
+
+.banner-content button{
+    background:#fff;
+    color:#111;
+    border:none;
+    padding:10px 18px;
+    border-radius:25px;
+    font-weight:700;
+}
+  /* Section */
+  .section{margin-bottom:28px}
+  .section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .section-title{font-size:18px;font-weight:700}
+  .see-all{font-size:13px;color:#555;cursor:pointer}
+  
+  /* Categories Circles */
+  .cat-wrap{display:flex;gap:20px;overflow-x:auto;padding-bottom:6px}
+  .cat{flex-shrink:0;text-align:center;cursor:pointer}
+  .cat-circle{width:80px;height:80px;border-radius:50%;overflow:hidden;margin-bottom:6px;border:1px solid #eee}
+  .cat-circle img{width:100%;height:100%;object-fit:cover}
+  .cat-name{font-size:12px;font-weight:500;color:#333}
+  
+  /* Veg Tag */
+  .veg-tag{position:absolute;top:8px;left:8px;background:#0a7c0a;color:#fff;padding:3px 6px;border-radius:4px;font-size:10px;font-weight:700;display:flex;align-items:center;gap:3px}
+  .veg-dot{width:8px;height:8px;border:2px solid #fff;border-radius:50%}
+  
+  /* Offer Tag */
+  .offer-tag{position:absolute;bottom:8px;left:8px;background:#000;color:#fff;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:600}
+  
+  /* Restaurant Cards */
+  .rest-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .rest-card{border:1px solid #eee;border-radius:14px;overflow:hidden;cursor:pointer;background:#fff;transition:0.2s}
+  .rest-card:active{transform:scale(0.98)}
+  .rest-img-wrap{position:relative}
+  .rest-img{width:100%;height:130px;object-fit:cover}
+  .rest-body{padding:10px}
+  .rest-title{font-size:14px;font-weight:600;margin-bottom:4px}
+  .rest-meta{font-size:12px;color:#666;display:flex;gap:8px;align-items:center}
+  .rating{background:#1a9e1a;color:#fff;padding:2px 5px;border-radius:4px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:2px}
+  
+  /* Cuisines Grid */
+  .cuisine-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .cuisine{text-align:center;cursor:pointer}
+  .cuisine img{width:60px;height:60px;border-radius:50%;object-fit:cover;margin-bottom:6px;border:1px solid #eee}
+  .cuisine-name{font-size:12px;color:#333}
+  
+  /* Why Choose Us */
+  .why-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .why-card{border:1px solid #eee;border-radius:12px;padding:12px;text-align:center;background:#fafafa}
+  .why-icon{width:28px;height:28px;margin:0 auto 6px}
+  .why-text{font-size:12px;font-weight:500;color:#333}
+  
+  /* BOTTOM NAV */
+
+.bottom-nav{
+position:fixed;
+bottom:10px;
+left:10px;
+right:10px;
+height:70px;
+background:white;
+border-radius:25px;
+display:flex;
+justify-content:space-around;
+align-items:center;
+box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+
+.bottom-nav a{
+text-decoration:none;
+color:#111;
+font-size:22px;
+}
+</style>
+</head>
+<body>
+  <!-- Header -->
+  <!-- Top Header -->
+<div class="top-header">
+  <div class="header-content">
+    <img src="logo.png" class="logo-img" id="logo">
+
+    <div class="header-text">
+      <h2>Nisarga Upahar</h2>
+      <p>Fresh • Pure Veg • Fast Delivery</p>
+    </div>
+
+    <button class="lang-btn" onclick="toggleLang()" id="langBtn">
+      ಕನ್ನಡ
+    </button>
+  </div>
+</div>
+
+  <!-- Offer Banner -->
+  <div class="banner">
+    <img src="banner.png" alt="Nisarga Upahar">
+
+    <div class="banner-content">
+        <h1 id="offerPreview">50% OFF</h1>
+        <p>On our Specials</p>
+        <button onclick="window.location.href='menu.html'">
+    Order Now
+</button>
+    </div>
+</div>
+
+  <!-- Categories -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-title" data-en="What's on your mind?" data-kn="ನಿಮ್ಮ ಮನಸ್ಸಿನಲ್ಲಿ ಏನಿದೆ?">What's on your mind?</div>
+    </div>
+    <div class="cat-wrap">
+      <div class="cat"><div class="cat-circle"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200" alt="Burger"></div><div class="cat-name" data-en="Burger" data-kn="ಬರ್ಗರ್">Burger</div></div>
+      <div class="cat"><div class="cat-circle"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=200" alt="Pizza"></div><div class="cat-name" data-en="Pizza" data-kn="ಪಿಜ್ಜಾ">Pizza</div></div>
+      <div class="cat"><div class="cat-circle"><img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=200" alt="Biryani"></div><div class="cat-name" data-en="Biryani" data-kn="ಬಿರಿಯಾನಿ">Biryani</div></div>
+      <div class="cat"><div class="cat-circle"><img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=200" alt="Sushi"></div><div class="cat-name" data-en="Sushi" data-kn="ಸುಶಿ">Sushi</div></div>
+      <div class="cat"><div class="cat-circle"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=200" alt="North Indian"></div><div class="cat-name" data-en="North Indian" data-kn="ಉತ್ತರ ಭಾರತೀಯ">North Indian</div></div>
+    </div>
+  </div>
+
+  <!-- Main Veg Restaurants -->
+  <div class="section">
+
+<div class="section-head">
+
+<div class="section-title">
+Today's Special
+</div>
+
+</div>
+
+<div class="rest-grid" id="specialItems">
+
+</div>
+
+</div>
+
+  <!-- Top Picks for You -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-title" data-en="Top Picks for You" data-kn="ನಿಮಗಾಗಿ ಟಾಪ್ ಪಿಕ್‌ಗಳು">Top Picks for You</div>
+    </div>
+    <div class="rest-grid">
+      <div class="rest-card" onclick="openRest('Annapoorna')">
+        <div class="rest-img-wrap">
+          <img class="rest-img" src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=400" alt="Annapoorna">
+          <div class="veg-tag"><div class="veg-dot"></div>VEG</div>
+          <div class="offer-tag" data-en="₹150 OFF" data-kn="₹150 ಆಫ್">₹150 OFF</div>
+        </div>
+        <div class="rest-body">
+          <div class="rest-title" data-en="Annapoorna" data-kn="ಅನ್ನಪೂರ್ಣ">Annapoorna</div>
+          <div class="rest-meta"><span class="rating"><svg width="10" height="10" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>4.8</span><span data-en="Thali • 30 mins" data-kn="ತಾಲಿ • 30 ನಿಮಿಷ">Thali • 30 mins</span></div>
+        </div>
+      </div>
+      <div class="rest-card" onclick="openRest('MTR')">
+        <div class="rest-img-wrap">
+          <img class="rest-img" src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400" alt="MTR">
+          <div class="veg-tag"><div class="veg-dot"></div>VEG</div>
+          <div class="offer-tag" data-en="50% OFF" data-kn="50% ಆಫ್">50% OFF</div>
+        </div>
+        <div class="rest-body">
+          <div class="rest-title" data-en="MTR" data-kn="ಎಮ್‌ಟಿಆರ್">MTR</div>
+          <div class="rest-meta"><span class="rating"><svg width="10" height="10" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>4.9</span><span data-en="Legacy • 35 mins" data-kn="ಪರಂಪರೆ • 35 ನಿಮಿಷ">Legacy • 35 mins</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why Choose Us -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-title" data-en="Why Choose Nisarga Upahar" data-kn="ನಿಸರ್ಗ ಉಪಹಾರ ಏಕೆ ಆರಿಸಬೇಕು">Why Choose Nisarga Upahar</div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <svg class="why-icon" viewBox="0 0 24 24" stroke="#000" stroke-width="2" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <div class="why-text" data-en="30 min Delivery" data-kn="30 ನಿಮಿಷ ವಿತರಣೆ">30 min Delivery</div>
+      </div>
+      <div class="why-card">
+        <svg class="why-icon" viewBox="0 0 24 24" stroke="#000" stroke-width="2" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M9 12l2 2 4-4"/></svg>
+        <div class="why-text" data-en="Fresh Food" data-kn="ತಾಜಾ ಆಹಾರ">Fresh Food</div>
+      </div>
+      <div class="why-card">
+        <svg class="why-icon" viewBox="0 0 24 24" stroke="#000" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 100 4h4a2 2 0 110 4H8"/></svg>
+        <div class="why-text" data-en="Best Offers" data-kn="ಅತ್ಯುತ್ತಮ ಕೊಡುಗೆಗಳು">Best Offers</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+ <div class="bottom-nav">
+<a href="index.html">
+<i class="fa-solid fa-house"></i>
+</a>
+
+<a href="menu.html">
+<i class="fa-solid fa-utensils"></i>
+</a>
+
+<a href="cart.html">
+<i class="fa-solid fa-cart-shopping"></i>
+</a>
+
+<a href="game.html">
+<i class="fa-solid fa-receipt"></i>
+</a>
+
+<a href="profile.html">
+<i class="fa-solid fa-user"></i>
+</a>
+</div>
+<script>
+  let isKannada = false;
+  
+  function toggleLang(){
+    isKannada = !isKannada;
+    const btn = document.getElementById('langBtn');
+    btn.innerText = isKannada ? 'English' : 'ಕನ್ನಡ';
+    
+    document.querySelectorAll('[data-en][data-kn]').forEach(el => {
+      el.innerText = isKannada ? el.getAttribute('data-kn') : el.getAttribute('data-en');
+    });
+  }
+  
+  function openRest(name){
+    localStorage.setItem('selectedRest', name);
+    window.location.href = 'menu.html';
+  }
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("offerPreview").innerText =
+        localStorage.getItem("offerText") || "No Offer Added";
+});
+/* Today's Special */
+
+const specialItems =
+JSON.parse(localStorage.getItem("specialItems")) || [];
+
+const container =
+document.getElementById("specialItems");
+
+if(specialItems.length===0){
+
+container.innerHTML=`
+<div style="grid-column:1/-1;text-align:center;padding:30px;">
+No Special Items Available
+</div>
+`;
+
+}else{
+
+container.innerHTML="";
+
+specialItems.slice(0,4).forEach(item=>{
+
+container.innerHTML+=`
+
+<div class="rest-card">
+
+<div class="rest-img-wrap">
+
+<img
+class="rest-img"
+src="${item.image}">
+
+<div class="veg-tag">
+
+<div class="veg-dot"></div>
+
+VEG
+
+</div>
+
+<div class="offer-tag">
+
+Today's Special
+
+</div>
+
+</div>
+
+<div class="rest-body">
+
+<div class="rest-title">
+
+${item.name}
+
+</div>
+
+<div class="rest-meta">
+
+<span class="rating">
+
+⭐ 4.8
+
+</span>
+
+<span>
+
+₹${item.price}
+
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+let tapCount = 0;
+let timer;
+
+document.getElementById("logo").addEventListener("click", () => {
+    tapCount++;
+
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+        tapCount = 0;
+    }, 2000);
+
+    if (tapCount === 5) {   // 2 seconds lo 5 taps
+        tapCount = 0;
+        window.location.href = "admin.html";
+    }
+});
+</script>
+</body>
+</html>

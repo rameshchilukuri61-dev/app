@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MagicBite Football Challenge</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================
+   MAGICBITE FOOTBALL GAME
+   PREMIUM CSS
+========================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#000;
+overflow:hidden;
+color:#fff;
+}
+
+/* Loading */
+
+#loader{
+position:fixed;
+inset:0;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:9999;
+animation:hideLoader .8s ease 2s forwards;
+}
+
+@keyframes hideLoader{
+to{
+opacity:0;
+visibility:hidden;
+}
+}
+
+/* Main */
+
+.game{
+display:flex;
+flex-direction:column;
+height:100vh;
+}
+
+/* Header */
+
+header{
+height:70px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 15px;
+background:rgba(0,0,0,.55);
+backdrop-filter:blur(15px);
+z-index:100;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+color:#00ff99;
+}
+
+.timer,.score{
+background:rgba(255,255,255,.15);
+padding:10px 18px;
+border-radius:30px;
+font-weight:600;
+}
+
+/* Stadium */
+
+.stadium{
+
+position:relative;
+
+flex:1;
+
+overflow:hidden;
+
+background:url("stadium.jpg") center center no-repeat;
+
+background-size:cover;
+
+}
+
+/* Overlay */
+
+.stadium::before{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+background:linear-gradient(
+
+rgba(0,0,0,.15),
+
+rgba(0,0,0,.35)
+
+);
+
+}
+
+/* Restaurant Banner */
+
+.stadium::after{
+
+content:"NISARGA UPAHAR • PLAY & WIN 40% OFF";
+
+position:absolute;
+
+top:20px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+background:rgba(0,0,0,.65);
+
+padding:12px 30px;
+
+border-radius:40px;
+
+font-weight:bold;
+
+font-size:18px;
+
+color:#FFD700;
+
+backdrop-filter:blur(10px);
+
+z-index:20;
+
+}
+
+/* Hide Fake Ground */
+
+.crowd,
+.ground{
+display:none;
+}
+
+/* Goal */
+
+.goal{
+
+position:absolute;
+
+bottom:120px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+width:280px;
+
+height:170px;
+
+background:url("goal.png") center/contain no-repeat;
+
+z-index:5;
+
+}
+
+/* Keeper */
+
+#keeper{
+
+position:absolute;
+
+width:90px;
+
+left:95px;
+
+bottom:12px;
+
+transition:.35s ease;
+
+}
+
+/* Ball */
+
+#ball{
+
+position:absolute;
+
+width:58px;
+
+left:50%;
+
+bottom:25px;
+
+transform:translateX(-50%);
+
+z-index:10;
+
+transition:.7s ease;
+
+filter:drop-shadow(0 5px 10px #000);
+
+}
+
+/* Controls */
+
+.controls{
+
+padding:15px;
+
+display:flex;
+
+justify-content:center;
+
+gap:15px;
+
+background:#081b29;
+
+}
+
+.controls button{
+
+width:110px;
+
+height:50px;
+
+border:none;
+
+border-radius:15px;
+
+font-size:16px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+background:#00ff99;
+
+color:#000;
+
+transition:.3s;
+
+}
+
+.controls button:active{
+
+transform:scale(.92);
+
+}
+
+.controls button:hover{
+
+box-shadow:0 0 20px #00ff99;
+
+}
+
+/* Shot Indicators */
+
+.shots{
+
+display:flex;
+
+justify-content:center;
+
+gap:12px;
+
+padding:15px;
+
+background:#081b29;
+
+}
+
+.shot{
+
+width:16px;
+
+height:16px;
+
+border-radius:50%;
+
+background:#555;
+
+}
+
+.shot.active{
+
+background:#00ff99;
+
+box-shadow:0 0 10px #00ff99;
+
+}
+
+/* Popup */
+
+#resultPopup{
+
+position:fixed;
+
+inset:0;
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+background:rgba(0,0,0,.8);
+
+z-index:999;
+
+}
+
+.popup{
+
+width:90%;
+
+max-width:360px;
+
+background:#10273d;
+
+padding:30px;
+
+border-radius:25px;
+
+text-align:center;
+
+animation:popup .4s;
+
+}
+
+@keyframes popup{
+
+from{
+
+transform:scale(.5);
+
+opacity:0;
+
+}
+
+to{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+}
+
+.popup h1{
+
+color:#00ff99;
+
+margin-bottom:15px;
+
+}
+
+.popup h2{
+
+font-size:40px;
+
+color:#FFD700;
+
+margin-bottom:15px;
+
+}
+
+.popup p{
+
+margin-bottom:20px;
+
+}
+
+.popup button{
+
+width:100%;
+
+height:50px;
+
+border:none;
+
+border-radius:15px;
+
+background:#00ff99;
+
+font-size:18px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+header{
+
+height:65px;
+
+}
+
+.logo{
+
+font-size:18px;
+
+}
+
+.timer,.score{
+
+font-size:13px;
+
+padding:8px 12px;
+
+}
+
+.goal{
+
+width:220px;
+
+height:140px;
+
+bottom:105px;
+
+}
+
+#keeper{
+
+width:70px;
+
+left:75px;
+
+}
+
+#ball{
+
+width:50px;
+
+bottom:20px;
+
+}
+
+.controls button{
+
+width:90px;
+
+height:45px;
+
+font-size:14px;
+
+}
+
+.stadium::after{
+
+font-size:14px;
+
+padding:10px 18px;
+
+}
+
+}
+</style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loader">
+    <h1>⚽ MAGICBITE</h1>
+    <p>Football Challenge</p>
+</div>
+
+<!-- Main Game -->
+<div class="game">
+
+    <!-- Top Bar -->
+    <header>
+
+        <div class="logo">
+            ⚽ MagicBite
+        </div>
+
+        <div class="timer">
+            ⏱ <span id="time">30</span>s
+        </div>
+
+        <div class="score">
+            Goals :
+            <span id="goals">0</span>/3
+        </div>
+
+    </header>
+
+    <!-- Stadium -->
+
+    <section class="stadium">
+
+        <!-- Crowd -->
+        <div class="crowd"></div>
+
+        <!-- Goal -->
+        <div class="goal">
+
+            <img
+            id="keeper"
+            src="keeper.png">
+
+        </div>
+
+        <!-- Ball -->
+        <img
+        id="ball"
+        src="ball.png">
+
+        <!-- Football Ground -->
+        <div class="ground"></div>
+
+    </section>
+
+    <!-- Controls -->
+
+    <section class="controls">
+
+        <button id="leftBtn">
+            LEFT
+        </button>
+
+        <button id="shootBtn">
+            SHOOT
+        </button>
+
+        <button id="rightBtn">
+            RIGHT
+        </button>
+
+    </section>
+
+    <!-- Remaining Shots -->
+
+    <div class="shots">
+
+        <div class="shot active"></div>
+        <div class="shot active"></div>
+        <div class="shot active"></div>
+
+    </div>
+
+</div>
+
+<!-- Result Popup -->
+
+<div id="resultPopup">
+
+    <div class="popup">
+
+        <h1 id="resultTitle">
+            Congratulations
+        </h1>
+
+        <h2 id="coupon">
+            MAGIC40
+        </h2>
+
+        <p id="message">
+            Coupon Applied Successfully
+        </p>
+
+        <button id="playAgain">
+            Continue
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+/*=========================================
+  MagicBite Football Challenge
+  Part 3A - script.js
+==========================================*/
+
+// Elements
+const ball = document.getElementById("ball");
+const keeper = document.getElementById("keeper");
+
+const leftBtn = document.getElementById("leftBtn");
+const shootBtn = document.getElementById("shootBtn");
+const rightBtn = document.getElementById("rightBtn");
+
+const timer = document.getElementById("time");
+const goalText = document.getElementById("goals");
+
+const popup = document.getElementById("resultPopup");
+const resultTitle = document.getElementById("resultTitle");
+const couponText = document.getElementById("coupon");
+const message = document.getElementById("message");
+
+const playAgain = document.getElementById("playAgain");
+
+// Game Variables
+let playerDirection = "center";
+let keeperDirection = "center";
+
+let goals = 0;
+let shots = 3;
+
+let seconds = 30;
+
+let gameOver = false;
+
+// ---------------------------
+// Timer
+// ---------------------------
+
+const gameTimer = setInterval(() => {
+
+    if(gameOver) return;
+
+    seconds--;
+
+    timer.innerHTML = seconds;
+
+    if(seconds <= 0){
+
+        finishGame();
+
+    }
+
+},1000);
+
+// ---------------------------
+// Player Direction
+// ---------------------------
+
+leftBtn.onclick = () =>{
+
+    if(gameOver) return;
+
+    playerDirection = "left";
+
+    ball.style.left = "32%";
+
+};
+
+rightBtn.onclick = () =>{
+
+    if(gameOver) return;
+
+    playerDirection = "right";
+
+    ball.style.left = "68%";
+
+};
+
+shootBtn.onclick = ()=>{
+
+    if(gameOver) return;
+
+    shootBall();
+
+};
+
+// ---------------------------
+// Goalkeeper AI
+// ---------------------------
+
+function moveKeeper(){
+
+    if(gameOver) return;
+
+    const random = Math.floor(Math.random()*3);
+
+    if(random===0){
+
+        keeperDirection="left";
+
+        keeper.style.left="25px";
+
+    }
+
+    else if(random===1){
+
+        keeperDirection="center";
+
+        keeper.style.left="100px";
+
+    }
+
+    else{
+
+        keeperDirection="right";
+
+        keeper.style.left="175px";
+
+    }
+
+}
+
+// Move keeper every second
+setInterval(moveKeeper, 250);
+
+// ---------------------------
+// Finish Game
+// ---------------------------
+
+function finishGame(){
+
+    gameOver = true;
+
+    clearInterval(gameTimer);
+
+}
+
+// ---------------------------
+// Placeholder
+// Part 3B will complete this
+// ---------------------------
+
+function shootBall(){
+
+    // Ball animation
+
+    // Goal detection
+
+    // Score update
+
+}
+/*=========================================
+  Part 3B
+  Replace the empty shootBall() function
+==========================================*/
+
+function shootBall(){
+
+    if(gameOver) return;
+
+    // Disable buttons while shot is in progress
+    leftBtn.disabled = true;
+    rightBtn.disabled = true;
+    shootBtn.disabled = true;
+
+    // Ball animation
+    ball.style.transition = "0.7s ease";
+
+    if(playerDirection==="left"){
+
+        ball.style.left="28%";
+        ball.style.bottom="310px";
+
+    }
+
+    else if(playerDirection==="right"){
+
+        ball.style.left="72%";
+        ball.style.bottom="310px";
+
+    }
+
+    else{
+
+        ball.style.left="50%";
+        ball.style.bottom="320px";
+        ball.style.transform="translateX(-50%)";
+
+    }
+
+    // Check Goal / Save
+    setTimeout(()=>{
+
+        shots--;
+
+        // Goal if keeper guessed wrong
+        let chance = Math.random();
+
+if(playerDirection !== keeperDirection && chance > 0.6){
+    goals+
+
+
+            goals++;
+
+            goalText.innerHTML = goals;
+
+            ball.style.filter =
+            "drop-shadow(0 0 20px lime)";
+
+        }
+
+        // Saved
+        else{
+
+            ball.style.filter =
+            "drop-shadow(0 0 20px red)";
+
+        }
+
+        // Remove one shot indicator
+        const activeShots =
+        document.querySelectorAll(".shot.active");
+
+        if(activeShots.length>0){
+
+            activeShots[
+            activeShots.length-1
+            ].classList.remove("active");
+
+        }
+
+        // Reset Ball
+        setTimeout(()=>{
+
+            resetBall();
+
+        },600);
+
+    },700);
+
+}
+
+//======================================
+// Reset Ball
+//======================================
+
+function resetBall(){
+
+    ball.style.transition="0.5s";
+
+    ball.style.bottom="85px";
+    ball.style.left="50%";
+    ball.style.transform="translateX(-50%)";
+    ball.style.filter="none";
+
+    playerDirection="center";
+
+    leftBtn.disabled=false;
+    rightBtn.disabled=false;
+    shootBtn.disabled=false;
+
+    // End after 3 shots
+    if(shots<=0){
+
+        finishGame();
+
+        setTimeout(showResult,500);
+
+    }
+
+}
+
+/*=====================================
+ Part 3C will add:
+ - showResult()
+ - Coupon rewards
+ - localStorage (one play/day)
+ - Continue button
+ - Auto apply MAGIC40/MAGIC20/MAGIC10
+ - Confetti & sound effects
+=====================================*/
+/*=========================================
+  Part 3C
+  Result + Coupon + localStorage
+==========================================*/
+
+// ---------- Result Screen ----------
+
+function showResult(){
+
+    popup.style.display = "flex";
+
+    let coupon = "";
+    let discount = "";
+
+    if(goals >= 3){
+
+        resultTitle.innerHTML = "🏆 Fantastic!";
+        coupon = "MAGIC40";
+        discount = "40% OFF";
+
+    }
+
+    else if(goals == 2){
+
+        resultTitle.innerHTML = "🎉 Great Job!";
+        coupon = "MAGIC20";
+        discount = "20% OFF";
+
+    }
+
+    else if(goals == 1){
+
+        resultTitle.innerHTML = "🙂 Nice Try!";
+        coupon = "MAGIC10";
+        discount = "10% OFF";
+
+    }
+
+    else{
+
+        resultTitle.innerHTML = "😔 Better Luck Next Time";
+        coupon = "NO COUPON";
+        discount = "0%";
+
+    }
+
+    couponText.innerHTML = coupon;
+    message.innerHTML = "You won " + discount;
+
+    // Save Coupon
+    if(coupon !== "NO COUPON"){
+
+        localStorage.setItem("magicCoupon", coupon);
+
+        // Save today's date (One play per day)
+        const today = new Date().toDateString();
+        localStorage.setItem("footballPlayed", today);
+
+    }
+
+}
+
+// ---------- One Play Per Day ----------
+
+(function(){
+
+    
+})();
+
+// ---------- Continue Button ----------
+
+playAgain.onclick = function(){
+
+    popup.style.display = "none";
+
+    // Redirect to cart page
+    window.location.href = "cart.html";
+
+};
+
+// ---------- Coupon Helper ----------
+
+function getCoupon(){
+
+    return localStorage.getItem("magicCoupon");
+
+}
+
+// Example:
+// const coupon = getCoupon();
+// Apply discount inside cart page
+
+// ---------- Simple Confetti ----------
+
+function celebrate(){
+
+    for(let i=0;i<80;i++){
+
+        let c=document.createElement("div");
+
+        c.style.position="fixed";
+        c.style.width="8px";
+        c.style.height="8px";
+        c.style.left=Math.random()*100+"vw";
+        c.style.top="-20px";
+        c.style.background=
+        `hsl(${Math.random()*360},100%,50%)`;
+
+        c.style.borderRadius="50%";
+        c.style.zIndex="9999";
+        c.style.transition="3s linear";
+
+        document.body.appendChild(c);
+
+        setTimeout(()=>{
+
+            c.style.transform=
+            "translateY(110vh) rotate(720deg)";
+
+            c.style.opacity="0";
+
+        },50);
+
+        setTimeout(()=>{
+
+            c.remove();
+
+        },3000);
+
+    }
+
+}
+
+// ---------- Celebration ----------
+
+const oldShowResult = showResult;
+
+showResult = function(){
+
+    oldShowResult();
+
+    if(goals >= 1){
+
+        celebrate();
+
+    }
+
+};
+
+// ---------- Auto Apply Example ----------
+
+// cart.html
+
+// let coupon = localStorage.getItem("magicCoupon");
+
+// if(coupon==="MAGIC40"){
+// discount = total * 0.40;
+// }
+
+// if(coupon==="MAGIC20"){
+// discount = total * 0.20;
+// }
+
+// if(coupon==="MAGIC10"){
+// discount = total * 0.10;
+// }
+
+// total = total - discount;
+</script>
+
+</body>
+</html>
