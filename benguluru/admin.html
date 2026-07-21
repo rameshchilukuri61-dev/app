@@ -305,69 +305,8 @@ Save Item
 </button>
 
 </div>
-<div class="card">
 
-<h2>Today's Special Items</h2>
 
-<select id="specialImage">
-
-<option value="biryani.jpg">Biryani</option>
-<option value="vada.jpg">vada</option>
-<option value="uttapam.jpg">uttapam</option>
-<option value="poori.jpg">poori</option>
-<option value="rice.jpg">Rice</option>
-<option value="dosa.jpg">Dosa</option>
-<option value="idli.jpg">Idli</option>
-<option value="paneer.jpg">Paneer Curry</option>
-<option value="images/samber.jpg">samber</option>
-<option value="images/vegitem.jpg">veg item</option>
-<option value="images/shawarma.jpg">Shawarma</option>
-<option value="images/falooda.jpg">Falooda</option>
-<option value="images/icecream.jpg">Ice Cream</option>
-<option value="images/coffee.jpg">Coffee</option>
-<option value="images/cake.jpg">Chocolate Cake</option>
-
-</select>
-
-<input
-type="text"
-id="specialName"
-placeholder="Item Name">
-
-<input
-type="number"
-id="specialPrice"
-placeholder="Price">
-
-<button
-class="save-btn"
-onclick="addSpecialItem()">
-Add Special Item
-</button>
-
-</div>
-<div class="card">
-
-<h2>Today's Special Manager</h2>
-
-<table>
-
-<thead>
-<tr>
-<th>Image</th>
-<th>Name</th>
-<th>Price</th>
-<th>Action</th>
-</tr>
-</thead>
-
-<tbody id="specialTable">
-
-</tbody>
-
-</table>
-
-</div>
 <!-- TABLE -->
 
 <div class="card">
@@ -751,43 +690,6 @@ Delete
 });
 
 }
-
-function editSpecial(index){
-
-const item =
-specialItems[index];
-
-document.getElementById("specialImage").value =
-item.image;
-
-document.getElementById("specialName").value =
-item.name;
-
-document.getElementById("specialPrice").value =
-item.price;
-
-editSpecialIndex=index;
-
-}
-
-function deleteSpecial(index){
-
-if(confirm("Delete this item?")){
-
-specialItems.splice(index,1);
-
-localStorage.setItem(
-"specialItems",
-JSON.stringify(specialItems)
-);
-
-renderSpecialTable();
-
-}
-
-}
-
-renderSpecialTable();
 </script>
 
 </body>
